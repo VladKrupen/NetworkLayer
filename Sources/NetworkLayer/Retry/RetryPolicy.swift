@@ -7,7 +7,7 @@
 
 import Foundation
 
-public protocol RetryPolicy {
+public protocol RetryPolicy: Sendable {
     func shouldRetry(request: URLRequest, error: Error, attempt: Int) -> Bool
     func calculateDelay(for attempt: Int) -> TimeInterval
 }

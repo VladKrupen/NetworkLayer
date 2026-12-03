@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Request<T: Decodable> {
+public struct Request<T: Decodable>: Sendable {
     public let path: String
     public let method: HTTPMethod
     public let headers: HTTPHeaders

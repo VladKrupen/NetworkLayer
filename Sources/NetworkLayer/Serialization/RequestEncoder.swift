@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol RequestEncoder {
+public protocol RequestEncoder: Sendable {
     func encode<T: Encodable>(_ value: T) throws -> Data
 }

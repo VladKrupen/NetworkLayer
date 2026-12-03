@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol NetworkLogger {
+public protocol NetworkLogger: Sendable {
     func log(_ event: NetworkLogEvent)
 }

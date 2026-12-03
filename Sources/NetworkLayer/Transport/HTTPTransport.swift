@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol HTTPTransport {
+public protocol HTTPTransport: Sendable {
     func execute(_ request: URLRequest) async throws -> (Data, URLResponse)
 }

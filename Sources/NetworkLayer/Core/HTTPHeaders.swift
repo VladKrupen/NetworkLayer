@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct HTTPHeaders {
+public struct HTTPHeaders: Sendable {
     private var storage: [String: String]
     public var all: [String: String] {
         storage

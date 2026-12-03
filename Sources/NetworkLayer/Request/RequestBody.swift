@@ -7,16 +7,16 @@
 
 import Foundation
 
-public struct RequestBody {
-    private let encodeClosure: (RequestEncoder) throws -> Data
+public struct RequestBody: Sendable {
+    private let encodeClosure: @Sendable (RequestEncoder) throws -> Data
 
     private init(
-        encode: @escaping (RequestEncoder) throws -> Data
+        encode: @Sendable @escaping (RequestEncoder) throws -> Data
     ) {
         self.encodeClosure = encode
     }
     
-    public static func encodable<T: Encodable>(_ value: T) -> Self {
+    public static func encodable<T: Encodable & Sendable>(_ value: T) -> Self {
         Self { encoder in
             try encoder.encode(value)
         }

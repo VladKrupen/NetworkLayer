@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol NetworkClient {
+public protocol NetworkClient: Sendable {
     func send<T: Decodable>(_ request: Request<T>) async throws -> NetworkResponse<T>
 }

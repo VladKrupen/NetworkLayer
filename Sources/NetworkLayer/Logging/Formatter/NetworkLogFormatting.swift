@@ -7,6 +7,6 @@
 
 import Foundation
 
-public protocol NetworkLogFormatting {
+public protocol NetworkLogFormatting: Sendable {
     func format(_ event: NetworkLogEvent) -> String
 }
